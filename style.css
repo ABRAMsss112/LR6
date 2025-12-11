@@ -1,0 +1,142 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* --- Вкладки (Tabs) --- */
+.tabs {
+    display: flex;
+    border-bottom: 2px solid #ccc;
+    margin-bottom: 20px;
+}
+
+.tab-button {
+    padding: 10px 15px;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background-color: transparent;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+.tab-button:hover {
+    background-color: #eee;
+}
+
+.tab-button.active {
+    border-bottom: 2px solid #007bff;
+    font-weight: bold;
+    color: #007bff;
+}
+
+.tab-content {
+    display: none; /* Сховано за замовчуванням */
+    border: 1px solid #ccc;
+    padding: 20px;
+    border-radius: 4px;
+}
+
+.tab-content.active {
+    display: block; /* Показано активний контент */
+}
+
+/* --- Керування (Controls) --- */
+.controls > div {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.controls label {
+    flex-basis: 180px;
+    margin-right: 15px;
+    color: #555;
+}
+
+.controls input[type="range"] {
+    flex-grow: 1;
+    margin-right: 15px;
+}
+
+.controls input[type="number"] {
+    width: 60px;
+    text-align: right;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* --- Попередній перегляд (Preview) та Код --- */
+.preview-block {
+    display: flex;
+    margin-top: 30px;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.preview-box {
+    width: 150px;
+    height: 150px;
+    background-color: #4CAF50; /* Зелений колір, як на зразку */
+    border: 1px solid #333;
+    transition: all 0.1s; /* Плавний перехід для тіні та радіусу */
+}
+
+.code-area {
+    flex-grow: 1;
+}
+
+#borderRadiusCode, #boxShadowCode, #flexBasisCode {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 14px;
+    background-color: #eee;
+    resize: none;
+}
+
+/* --- Стилі для flex-basis прев'ю --- */
+.flex-container {
+    display: flex;
+    gap: 10px;
+    border: 2px dashed #007bff;
+    padding: 10px;
+    background-color: #eaf6ff;
+    width: 100%;
+}
+
+.flex-item-other {
+    padding: 10px;
+    background-color: #cccccc;
+    color: #333;
+    flex-grow: 1; /* Ці елементи можуть зростати */
+    text-align: center;
+}
+
+.flex-item-basis {
+    padding: 10px;
+    background-color: #ffaa33; /* Помаранчевий для виділення */
+    color: white;
+    flex-grow: 0; /* Цей елемент не зростає, його розмір контролює flex-basis */
+    flex-shrink: 0;
+    text-align: center;
+}

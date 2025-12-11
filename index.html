@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Генератор</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>CSS generator</h1>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="openTab(event, 'borderRadius')">border-radius</button>
+            <button class="tab-button" onclick="openTab(event, 'boxShadow')">box-shadow</button>
+            <button class="tab-button" onclick="openTab(event, 'flexBasis')">flex-basis</button>
+        </div>
+
+        <div class="generator-content">
+
+            <div id="borderRadius" class="tab-content active">
+                <h3>Генератор border-radius</h3>
+                
+                <div class="controls">
+                    <div>
+                        <label>Верхній лівий радіус:</label>
+                        <input type="range" min="0" max="100" value="20" id="tlRadiusRange">
+                        <input type="number" min="0" max="100" value="20" id="tlRadiusNumber" data-prop="border-top-left-radius"> px
+                    </div>
+                    <div>
+                        <label>Верхній правий радіус:</label>
+                        <input type="range" min="0" max="100" value="30" id="trRadiusRange">
+                        <input type="number" min="0" max="100" value="30" id="trRadiusNumber" data-prop="border-top-right-radius"> px
+                    </div>
+                    <div>
+                        <label>Нижній правий радіус:</label>
+                        <input type="range" min="0" max="100" value="40" id="brRadiusRange">
+                        <input type="number" min="0" max="100" value="40" id="brRadiusNumber" data-prop="border-bottom-right-radius"> px
+                    </div>
+                    <div>
+                        <label>Нижній лівий радіус:</label>
+                        <input type="range" min="0" max="100" value="10" id="blRadiusRange">
+                        <input type="number" min="0" max="100" value="10" id="blRadiusNumber" data-prop="border-bottom-left-radius"> px
+                    </div>
+                </div>
+
+                <div class="preview-block">
+                    <div id="borderRadiusPreview" class="preview-box"></div>
+                    <div class="code-area">
+                        <label for="borderRadiusCode">CSS Код:</label>
+                        <textarea id="borderRadiusCode" rows="4" readonly></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div id="boxShadow" class="tab-content">
+                <h3>Генератор box-shadow</h3>
+                <div class="controls">
+                    <div>
+                        <label>Зсув по X (Горизонталь):</label>
+                        <input type="range" min="-50" max="50" value="5" id="xShadowRange">
+                        <input type="number" min="-50" max="50" value="5" id="xShadowNumber" data-prop="shadow-x"> px
+                    </div>
+                    <div>
+                        <label>Зсув по Y (Вертикаль):</label>
+                        <input type="range" min="-50" max="50" value="5" id="yShadowRange">
+                        <input type="number" min="-50" max="50" value="5" id="yShadowNumber" data-prop="shadow-y"> px
+                    </div>
+                    <div>
+                        <label>Розмиття (Blur):</label>
+                        <input type="range" min="0" max="50" value="10" id="blurShadowRange">
+                        <input type="number" min="0" max="50" value="10" id="blurShadowNumber" data-prop="shadow-blur"> px
+                    </div>
+                    <div>
+                        <label>Колір:</label>
+                        <input type="color" value="#000000" id="colorShadow">
+                    </div>
+                </div>
+
+                <div class="preview-block">
+                    <div id="boxShadowPreview" class="preview-box"></div>
+                    <div class="code-area">
+                        <label for="boxShadowCode">CSS Код:</label>
+                        <textarea id="boxShadowCode" rows="4" readonly></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div id="flexBasis" class="tab-content">
+                <h3>Генератор flex-basis</h3>
+                <p>Ця властивість контролює початковий розмір елемента перед розподілом вільного простору у flex-контейнері.</p>
+
+                <div class="controls">
+                    <div>
+                        <label>Розмір (Basis):</label>
+                        <input type="range" min="0" max="300" value="150" id="flexBasisRange">
+                        <input type="number" min="0" max="300" value="150" id="flexBasisNumber" data-prop="flex-basis-value"> px
+                    </div>
+                </div>
+
+                <div class="preview-block">
+                    <div id="flexBasisPreview" class="flex-container">
+                        <div class="flex-item-other">Елемент 1</div>
+                        <div class="flex-item-basis" id="flexBasisItem">Елемент 2 (Basis)</div>
+                        <div class="flex-item-other">Елемент 3</div>
+                    </div>
+                    <div class="code-area">
+                        <label for="flexBasisCode">CSS Код (для елемента 2):</label>
+                        <textarea id="flexBasisCode" rows="4" readonly></textarea>
+                    </div>
+                </div>
+            </div>
+
+        </div> </div> <script src="script.js"></script>
+</body>
+</html>
